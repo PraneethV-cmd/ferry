@@ -202,8 +202,6 @@ The dashboard, the demo, and any client share one typed oRPC router. Every call 
 | `migrations.cancel`                    | Cancels and rolls back                                |
 | `migrations.list`                      | History with per-phase timings                        |
 
-Interactive docs: http://localhost:3000/api-reference
-
 ```ts
 const sandbox = await api.sandboxes.create({ region: "worker-a", cpu: 2, memoryMb: 512 });
 const started = await api.migrations.start({ sandboxId: sandbox.id, destination: "worker-b" });
