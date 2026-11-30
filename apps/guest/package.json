@@ -1,0 +1,19 @@
+{
+  "name": "guest",
+  "type": "module",
+  "scripts": {
+    "build": "bun run build:agent && bun run build:counter",
+    "build:agent": "bun build --compile --minify src/agent.ts --outfile dist/agent",
+    "build:counter": "bun build --compile --minify src/counter.ts --outfile dist/counter",
+    "check-types": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@ferry/config": "workspace:*",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:"
+  }
+}

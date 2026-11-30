@@ -1,0 +1,11 @@
+mkdir /opt
+mkdir /opt/ferry
+cd /opt/ferry
+write /guest/agent agent
+write /guest/counter counter
+sif agent mode 0100755
+sif counter mode 0100755
+cd /etc/systemd/system
+write /guest/ferry-guest.service ferry-guest.service
+cd /etc/systemd/system/multi-user.target.wants
+symlink ferry-guest.service /etc/systemd/system/ferry-guest.service
